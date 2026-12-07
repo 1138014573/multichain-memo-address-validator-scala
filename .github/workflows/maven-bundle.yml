@@ -29,6 +29,9 @@ jobs:
           gpg --batch --generate-key keyparams
           KEY_ID=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/ {print $5; exit}')
           gpg --keyserver hkps://keyserver.ubuntu.com --send-keys "$KEY_ID"
+          gpg --keyserver hkps://keys.openpgp.org --send-keys "$KEY_ID" || true
+          sleep 5
+          curl -fsS "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x$KEY_ID" | head -n 5
 
           BUNDLE_DIR="bundle/io/github/1138014573/multichain-memo-address-validator_3/0.1.0"
           mkdir -p "$BUNDLE_DIR"
