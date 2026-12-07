@@ -35,7 +35,7 @@ jobs:
           cp pom.xml "$BUNDLE_DIR/multichain-memo-address-validator_3-0.1.0.pom"
           cp target/multichain-memo-address-validator_3-0.1.0.jar "$BUNDLE_DIR/"
           cp target/multichain-memo-address-validator_3-0.1.0-sources.jar "$BUNDLE_DIR/"
-          cp target/multichain-memo-address-validator_3-0.1.0-javadoc.jar "$BUNDLE_DIR/"
+          jar cf "$BUNDLE_DIR/multichain-memo-address-validator_3-0.1.0-javadoc.jar" README.md
 
           cd "$BUNDLE_DIR"
           for f in *; do
